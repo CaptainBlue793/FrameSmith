@@ -1,0 +1,54 @@
+# ============================================================
+#  GPU OPTIMIZER — GLOBAL SETTINGS
+#  Edit this file to match your machine and preferences
+# ============================================================
+
+# ── Ollama / LLM ────────────────────────────────────────────
+llm:
+  host: "http://localhost:11434"   # Ollama default address
+  model: "mistral"                 # Model to use (must be pulled via: ollama pull mistral)
+  temperature: 0.2                 # Lower = more focused decisions (0.0 - 1.0)
+  max_tokens: 1024                 # Max tokens per agent response
+
+# ── GPU ─────────────────────────────────────────────────────
+gpu:
+  index: 0                         # GPU index (0 = your primary RTX 5070 Ti)
+  max_temp_celsius: 85             # Agent will back off settings if GPU exceeds this
+  max_power_watts: 285             # RTX 5070 Ti TDP — agent won't exceed this
+
+# ── Optimization targets ────────────────────────────────────
+targets:
+  min_fps: 60                      # Agent must never let FPS drop below this
+  target_fps: 144                  # Ideal FPS the agent aims for
+  min_iq_score: 0.80               # Minimum image quality (0.0 - 1.0, SSIM based)
+  pareto_weights:
+    fps: 0.45                      # How much FPS matters in the final score
+    iq: 0.40                       # How much image quality matters
+    power: 0.15                    # How much power efficiency matters
+
+# ── Agent loop ──────────────────────────────────────────────
+agent:
+  poll_interval_seconds: 3         # How often telemetry is collected
+  trials_per_session: 10           # Max number of setting combinations to try
+  warmup_seconds: 15                # Wait time after applying a setting before measuring
+
+# ── Paths ───────────────────────────────────────────────────
+paths:
+  db: "data/optimizer.db"                      # SQLite database file
+  baselines_dir: "data/baselines"              # Baseline reference frames folder
+  profiles_dir: "data/profiles"               # Exported best-setting profiles folder
+  capframex_cli: "C:\\Program Files (x86)\\CapFrameX\\CapFrameX.exe"   # Update this to your install path
+  nv_inspector: "C:\\tools\\nvidiaProfileInspector\\nvidiaProfileInspector.exe"  # Update this too
+  presentmon: "C:/Program Files (x86)/CapFrameX/PresentMon/PresentMon-2.4.1-x64.exe" # Path to PresentMon executable
+
+# ── Dashboard ───────────────────────────────────────────────
+dashboard:
+  refresh_interval_seconds: 2      # How often Streamlit refreshes live metrics
+  port: 8501                       # Streamlit default port
+  theme: "dark"                    # "dark" or "light"
+
+# ── Logging ─────────────────────────────────────────────────
+logging:
+  level: "INFO"                    # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_file: "data/optimizer.log"

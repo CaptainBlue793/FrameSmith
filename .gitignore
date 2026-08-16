@@ -1,0 +1,42 @@
+# FrameSmith — .gitignore
+
+# Virtualenv (gpu-optimizer/ contains nothing but a stale venv)
+gpu-optimizer/
+.venv/
+venv/
+env/
+
+# Runtime data — generated on every run
+data/optimizer.db
+data/optimizer.log
+data/presentmon_captures/
+data/capframex_captures/
+data/baselines/
+data/profiles/
+
+# Environment (machine-specific paths; copy env.example → env)
+env
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Agent/editor local settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

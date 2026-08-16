@@ -1,0 +1,37 @@
+# ============================================================
+#  GPU OPTIMIZER — REQUIREMENTS
+#  Install with: pip install -r requirements.txt
+# ============================================================
+
+# GPU telemetry
+nvidia-ml-py
+
+# AI agent
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+langgraph
+
+# Optimization
+scikit-optimize
+
+# Image quality scoring
+scikit-image
+opencv-python
+mss
+
+# Dashboard
+streamlit
+
+# Data
+pandas
+numpy
+
+# Config & utils
+pyyaml
+python-dotenv
+psutil
+
+# Testing
+pytest

@@ -1,0 +1,120 @@
+# ============================================================
+#  GPU OPTIMIZER — GAME REGISTRY
+#  Each entry defines the tunable settings for a specific game.
+#  Add your own games following the same pattern.
+# ============================================================
+
+games:
+
+  # ── Example: Cyberpunk 2077 ───────────────────────────────
+  cyberpunk2077:
+    display_name: "Cyberpunk 2077"
+    process_name: "Cyberpunk2077.exe"   # Exact .exe name (used to detect if game is running)
+    settings:
+
+      shadow_quality:
+        type: categorical
+        options: ["Low", "Medium", "High", "Ultra"]
+        default: "High"
+
+      ray_tracing:
+        type: categorical
+        options: ["Off", "Medium", "Ultra"]
+        default: "Off"
+
+      dlss_mode:
+        type: categorical
+        options: ["Off", "Quality", "Balanced", "Performance"]
+        default: "Quality"
+
+      ambient_occlusion:
+        type: categorical
+        options: ["Off", "Medium", "High"]
+        default: "Medium"
+
+      texture_quality:
+        type: categorical
+        options: ["Low", "Medium", "High"]
+        default: "High"
+
+      crowd_density:
+        type: categorical
+        options: ["Low", "Medium", "High"]
+        default: "High"
+
+  # ── Example: Elden Ring ───────────────────────────────────
+  eldenring:
+    display_name: "Elden Ring"
+    process_name: "eldenring.exe"
+    settings:
+
+      shadow_quality:
+        type: categorical
+        options: ["Low", "Medium", "High", "Maximum"]
+        default: "High"
+
+      anti_aliasing:
+        type: categorical
+        options: ["Off", "Low", "High"]
+        default: "High"
+
+      texture_quality:
+        type: categorical
+        options: ["Low", "Medium", "High"]
+        default: "High"
+
+      volumetric_quality:
+        type: categorical
+        options: ["Low", "Medium", "High"]
+        default: "Medium"
+
+      motion_blur:
+        type: categorical
+        options: ["Off", "On"]
+        default: "Off"
+
+  # ── Example: The Witcher 3 ────────────────────────────────
+  witcher3:
+    display_name: "The Witcher 3"
+    process_name: "witcher3.exe"
+    settings:
+
+      shadow_quality:
+        type: categorical
+        options: ["Low", "Medium", "High", "Ultra", "Ultra+"]
+        default: "High"
+
+      foliage_visibility:
+        type: categorical
+        options: ["Low", "Medium", "High", "Ultra"]
+        default: "High"
+
+      texture_quality:
+        type: categorical
+        options: ["Low", "Medium", "High"]
+        default: "High"
+
+      anti_aliasing:
+        type: categorical
+        options: ["Off", "Low", "High"]
+        default: "High"
+
+      dlss_mode:
+        type: categorical
+        options: ["Off", "Quality", "Balanced", "Performance"]
+        default: "Quality"
+
+      ambient_occlusion:
+        type: categorical
+        options: ["Off", "SSAO", "HBAO+"]
+        default: "HBAO+"
+
+  # ── Template: Add your own game here ─────────────────────
+  # your_game_key:
+  #   display_name: "Your Game Name"
+  #   process_name: "YourGame.exe"
+  #   settings:
+  #     some_setting:
+  #       type: categorical
+  #       options: ["Low", "Medium", "High"]
+  #       default: "High"
