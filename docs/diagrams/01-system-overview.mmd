@@ -1,0 +1,29 @@
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 40, "padding": 10}}}%%
+flowchart TB
+    subgraph SENSE["Read the GPU · telemetry/"]
+        direction LR
+        GPU(["{icon:logos:nvidia}<b>Your GPU</b><br/>temperature · power<br/>memory · clock"]) --> STATE["{icon:tabler:gauge}<b>Current state</b><br/>state_builder.py"] --> SAFE{"Within safe<br/>limits?"}
+        SAFE -.->|"no, wait 30 s"| STATE
+    end
+    subgraph TRY["Try one combination · optimizer/ + tools/"]
+        direction LR
+        PROP["{icon:tabler:bulb}<b>Pick settings</b><br/>Bayesian search,<br/>or a local LLM"] --> APPLY["{icon:tabler:adjustments}<b>Apply them</b><br/>settings_injector.py"] --> BENCH["{icon:tabler:chart-line}<b>Measure FPS</b><br/>PresentMon"] --> IQ["{icon:tabler:photo}<b>Score the picture</b><br/>SSIM"] --> SCORE["{icon:tabler:scale}<b>One score</b><br/>FPS · quality<br/>power"]
+        SCORE -.->|"guides the next pick"| PROP
+    end
+    subgraph KEEP["Keep the results · memory/ + dashboard/"]
+        direction LR
+        DB[("{icon:logos:sqlite}<b>optimizer.db</b><br/>trials · best profile")] --> DASH["{icon:logos:streamlit}<b>Dashboard</b><br/>app.py"]
+    end
+    SENSE ==>|"safe to go on"| TRY
+    TRY ==>|"every trial is saved"| KEEP
+
+%%include classes.mmd
+    class GPU input
+    class STATE,APPLY,BENCH,IQ,SCORE process
+    class PROP model
+    class SAFE decision
+    class DB storage
+    class DASH ui
+    style SENSE fill:#EAB30814,stroke:#EAB308,stroke-dasharray:4 3
+    style TRY fill:#22C55E14,stroke:#22C55E,stroke-dasharray:4 3
+    style KEEP fill:#F9731614,stroke:#F97316,stroke-dasharray:4 3
